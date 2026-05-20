@@ -130,118 +130,6 @@ body {
   50% { transform: scale(1.05); }
 }
 
-/* ===== BEE ICON ===== */
-@keyframes bee-float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  25% {
-    transform: translateY(-4px) rotate(3deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(0deg);
-  }
-  75% {
-    transform: translateY(-4px) rotate(-3deg);
-  }
-}
-@keyframes bee-wing-flutter-left {
-  0%, 100% {
-    transform: rotate(-25deg) scaleX(1);
-    transform-origin: 80% 80%;
-  }
-  50% {
-    transform: rotate(-15deg) scaleX(0.85);
-    transform-origin: 80% 80%;
-  }
-}
-@keyframes bee-wing-flutter-right {
-  0%, 100% {
-    transform: rotate(25deg) scaleX(1);
-    transform-origin: 20% 80%;
-  }
-  50% {
-    transform: rotate(15deg) scaleX(0.85);
-    transform-origin: 20% 80%;
-  }
-}
-.bee-icon {
-  width: 80px;
-  height: 80px;
-  flex-shrink: 0;
-  animation: bee-float 3.5s ease-in-out infinite;
-  will-change: transform;
-}
-.bee-wing-left {
-  animation: bee-wing-flutter-left 200ms ease-in-out infinite;
-  will-change: transform;
-}
-.bee-wing-right {
-  animation: bee-wing-flutter-right 200ms ease-in-out infinite;
-  will-change: transform;
-}
-
-/* ===== HERO BEE (decorative, free-flying) ===== */
-.hero-bee {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: clamp(60px, 7.5vw, 104px);
-  z-index: 2;
-  pointer-events: none;
-  will-change: transform;
-}
-.hero-bee__drift {
-  /* JS sets --bee-x / --bee-y / --bee-tilt / --bee-face for the flight path */
-  --bee-x: 0px;
-  --bee-y: 0px;
-  --bee-tilt: 0deg;
-  --bee-face: 1;
-  transform: translate3d(var(--bee-x), var(--bee-y), 0) rotate(var(--bee-tilt)) scaleX(var(--bee-face));
-  will-change: transform;
-}
-.hero-bee__float {
-  animation: hero-bee-float 4.2s ease-in-out infinite;
-  will-change: transform;
-}
-.hero-bee__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.hero-bee__wing {
-  transform-box: fill-box;
-  will-change: transform;
-}
-.hero-bee__wing--front {
-  transform-origin: 28% 94%;
-  animation: hero-bee-wing 190ms ease-in-out infinite;
-}
-.hero-bee__wing--back {
-  transform-origin: 72% 96%;
-  animation: hero-bee-wing 190ms ease-in-out infinite;
-  animation-delay: -95ms;
-}
-
-@keyframes hero-bee-float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-14px) rotate(2deg); }
-}
-@keyframes hero-bee-wing {
-  0%, 100% { transform: scaleY(1) rotate(0deg); }
-  50% { transform: scaleY(0.5) rotate(-6deg); }
-}
-
-/* Static fallback placement when motion is reduced (JS flight is skipped) */
-@media (prefers-reduced-motion: reduce) {
-  .hero-bee {
-    top: 14%;
-    left: auto;
-    right: 7%;
-  }
-}
-
 /* ===== CARDS ===== */
 .card-hover {
   transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
@@ -413,6 +301,7 @@ body {
 @media (min-width: 768px) {
   .nav-links { display: flex; }
   .hamburger-btn { display: none; }
+  .grid-features { grid-template-columns: repeat(3, 1fr); }
   .grid-eco { grid-template-columns: repeat(3, 1fr); }
 }
 
@@ -437,18 +326,9 @@ body {
   }
   .honeycomb-layer-1,
   .honeycomb-layer-2,
-  .honeycomb-layer-3,
-  .bee-icon,
-  .bee-wing-left,
-  .bee-wing-right,
-  .hero-bee__float,
-  .hero-bee__wing--front,
-  .hero-bee__wing--back {
+  .honeycomb-layer-3 {
     will-change: auto;
     animation: none;
-  }
-  .hero-bee__drift {
-    transition: none;
   }
   .reveal {
     opacity: 1;

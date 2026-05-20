@@ -1,6 +1,5 @@
 ---
 // Hero section with honeycomb background and code preview
-import Bee from "@components/Bee.astro";
 ---
 
 <section id="hero" aria-labelledby="hero-title" class="relative flex min-h-screen max-h-[900px] items-center overflow-hidden">
@@ -10,9 +9,6 @@ import Bee from "@components/Bee.astro";
   <div class="honeycomb-layer honeycomb-layer-3" aria-hidden="true"></div>
   <!-- Radial amber glow -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 50% 40%, rgba(245,158,11,0.08) 0%, transparent 60%);"></div>
-
-  <!-- Decorative animated bee, floats over the whole hero -->
-  <Bee />
 
   <div class="hero-grid relative z-1 mx-auto w-full max-w-[1400px] px-6 pt-24 pb-16">
     <!-- Text column -->

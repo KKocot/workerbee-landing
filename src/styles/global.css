@@ -275,11 +275,6 @@ body {
   gap: 3rem;
   align-items: center;
 }
-.grid-features {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
 .grid-filters {
   display: grid;
   grid-template-columns: 1fr;
@@ -294,20 +289,17 @@ body {
 .hamburger-btn { display: block; }
 
 @media (min-width: 640px) {
-  .grid-features { grid-template-columns: repeat(2, 1fr); }
   .grid-filters { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 768px) {
   .nav-links { display: flex; }
   .hamburger-btn { display: none; }
-  .grid-features { grid-template-columns: repeat(3, 1fr); }
   .grid-eco { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 1024px) {
   .hero-grid { grid-template-columns: 55% 45%; }
-  .grid-features { grid-template-columns: repeat(3, 1fr); }
   .grid-filters { grid-template-columns: repeat(3, 1fr); }
 }
 

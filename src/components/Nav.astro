@@ -30,7 +30,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitLab repository"
-          class="text-amber-500 transition-opacity duration-200 hover:opacity-70"
+          class="nav-icon text-gray-400 transition-colors duration-200 hover:text-amber-500"
         >
           <svg class="w-7 h-7" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 30.4L21.3 14.1H10.7L16 30.4Z"/><path d="M16 30.4L10.7 14.1H2.4L16 30.4Z" opacity="0.7"/><path d="M2.4 14.1L0.5 20.1C0.3 20.7 0.5 21.4 1 21.8L16 30.4L2.4 14.1Z" opacity="0.5"/><path d="M2.4 14.1H10.7L7.4 3.9C7.2 3.3 6.4 3.3 6.2 3.9L2.4 14.1Z"/><path d="M16 30.4L21.3 14.1H29.6L16 30.4Z" opacity="0.7"/><path d="M29.6 14.1L31.5 20.1C31.7 20.7 31.5 21.4 31 21.8L16 30.4L29.6 14.1Z" opacity="0.5"/><path d="M29.6 14.1H21.3L24.6 3.9C24.8 3.3 25.6 3.3 25.8 3.9L29.6 14.1Z"/></svg>
         </a>
@@ -39,7 +39,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="npm package"
-          class="text-amber-500 transition-opacity duration-200 hover:opacity-70"
+          class="nav-icon text-gray-400 transition-colors duration-200 hover:text-amber-500"
         >
           <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.331h-2.669zm12-.002h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.329z"/>
@@ -74,7 +74,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitLab repository"
-          class="flex items-center gap-2 text-amber-500 transition-opacity duration-200 hover:opacity-70 py-2"
+          class="nav-icon flex items-center gap-2 text-gray-400 transition-colors duration-200 hover:text-amber-500 py-2"
         >
           <svg class="w-7 h-7" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 30.4L21.3 14.1H10.7L16 30.4Z"/><path d="M16 30.4L10.7 14.1H2.4L16 30.4Z" opacity="0.7"/><path d="M2.4 14.1L0.5 20.1C0.3 20.7 0.5 21.4 1 21.8L16 30.4L2.4 14.1Z" opacity="0.5"/><path d="M2.4 14.1H10.7L7.4 3.9C7.2 3.3 6.4 3.3 6.2 3.9L2.4 14.1Z"/><path d="M16 30.4L21.3 14.1H29.6L16 30.4Z" opacity="0.7"/><path d="M29.6 14.1L31.5 20.1C31.7 20.7 31.5 21.4 31 21.8L16 30.4L29.6 14.1Z" opacity="0.5"/><path d="M29.6 14.1H21.3L24.6 3.9C24.8 3.3 25.6 3.3 25.8 3.9L29.6 14.1Z"/></svg>
           <span>GitLab</span>
@@ -84,7 +84,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="npm package"
-          class="flex items-center gap-2 text-amber-500 transition-opacity duration-200 hover:opacity-70 py-2"
+          class="nav-icon flex items-center gap-2 text-gray-400 transition-colors duration-200 hover:text-amber-500 py-2"
         >
           <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.331h-2.669zm12-.002h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.329z"/>
@@ -130,4 +130,33 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen) setMenuState(false);
   });
+
+  // Active section highlighting via IntersectionObserver
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll(
+    '.nav-links a[href^="#"], #mobile-menu .mobile-link'
+  );
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach((link) => {
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('nav-active');
+            } else {
+              link.classList.remove('nav-active');
+            }
+          });
+        }
+      });
+    },
+    {
+      threshold: 0.3,
+      rootMargin: '-64px 0px 0px 0px',
+    }
+  );
+
+  sections.forEach((section) => sectionObserver.observe(section));
 </script>

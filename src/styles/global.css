@@ -329,8 +329,13 @@ body {
 }
 
 /* ===== LINK HOVER ===== */
-nav a:hover {
+nav a:not(.nav-icon):hover {
   color: var(--color-text-primary) !important;
+}
+
+/* ===== ACTIVE SECTION HIGHLIGHT ===== */
+.nav-active {
+  color: var(--color-amber-500, #F59E0B) !important;
 }
 
 /* ===== CUSTOM PROPERTIES — design spec ===== */

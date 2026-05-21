@@ -1,55 +1,84 @@
 ---
-// Hero section with honeycomb background and code preview
+import Logo from "@components/Logo.astro";
 ---
 
-<section id="hero" aria-labelledby="hero-title" class="relative flex min-h-screen flex-col justify-center overflow-hidden">
-  <!-- Honeycomb background layers -->
-  <div class="honeycomb-layer honeycomb-layer-1" aria-hidden="true"></div>
-  <div class="honeycomb-layer honeycomb-layer-2" aria-hidden="true"></div>
-  <div class="honeycomb-layer honeycomb-layer-3" aria-hidden="true"></div>
-  <!-- Radial amber glow -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 50% 40%, rgba(245,158,11,0.08) 0%, transparent 60%);"></div>
+<section
+  id="hero"
+  aria-labelledby="hero-title"
+  class="relative flex min-h-screen items-center overflow-hidden"
+>
+  <!-- Honeycomb background — single layer, masked -->
+  <div class="honeycomb-masked pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      class="honeycomb-bg-drift absolute inset-0"
+      style="background-image: url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 28 49'><g fill-rule='evenodd'><g fill='%23F59E0B' fill-opacity='0.08'><path d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/></g></g></svg>&quot;); background-size: 56px 98px; background-repeat: repeat;"
+    >
+    </div>
+  </div>
 
-  <div class="hero-grid relative z-1 mx-auto w-full max-w-[1400px] px-6 pt-24 pb-16">
-    <!-- Text column -->
-    <div>
-      <!-- Headline -->
-      <h1 id="hero-title" class="text-display mb-6 font-black leading-tight tracking-tight text-text-primary" style="letter-spacing: -0.02em;">
-        Observe the Hive Blockchain in <span class="text-amber-500">Real-Time</span>
-      </h1>
+  <!-- Radial ambient glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(circle at 50% 40%, rgba(245,158,11,0.08) 0%, transparent 60%);"
+  >
+  </div>
 
-      <!-- Subtitle -->
-      <p class="mb-8 max-w-[540px] text-lg leading-relaxed text-text-secondary">
-        A reactive, event-driven TypeScript framework with full type safety, 25 built-in filters, and 7 data providers. Monitor accounts, finances, content, and governance with strongly-typed, Observable-based API.
-      </p>
-
-      <!-- CTA -->
-      <div class="flex flex-wrap gap-4">
-        <a href="#get-started" class="btn-primary">Get Started</a>
+  <!-- Hero grid: emblem | copy -->
+  <div class="hero-grid relative z-10 w-full">
+    <!-- Left column — Emblem -->
+    <div class="hero-stagger-1 relative mx-auto w-[320px] min-[1101px]:w-[440px]">
+      <div class="hero-emblem-glow" aria-hidden="true"></div>
+      <div style="color: #F59E0B;">
+        <Logo size={440} color="currentColor" glow />
       </div>
     </div>
 
-    <!-- Code preview -->
-    <figure role="region" aria-label="Code example: whale-alert.ts" class="relative">
-      <div class="code-block" style="box-shadow: inset 0 1px 0 rgba(245,158,11,0.1), 0 0 0 1px rgba(245,158,11,0.12), 0 0 24px var(--color-amber-glow);">
-        <div class="code-topbar">
-          <span class="code-dot bg-[#EF4444]" aria-hidden="true"></span>
-          <span class="code-dot bg-[#FBBF24]" aria-hidden="true"></span>
-          <span class="code-dot bg-[#10B981]" aria-hidden="true"></span>
-          <span class="mx-auto font-[--font-code] text-[0.8125rem] text-text-muted">whale-alert.ts</span>
-        </div>
-        <pre class="m-0 overflow-x-auto px-6 py-5"><code class="font-[--font-code] text-[0.9375rem] leading-[1.7]"><span class="token-keyword">const</span> <span class="token-property">bot</span> <span class="token-punctuation">=</span> <span class="token-keyword">new</span> <span class="token-type">WorkerBee</span><span class="token-punctuation">();</span>
-<span class="token-keyword">await</span> <span class="token-property">bot</span><span class="token-punctuation">.</span><span class="token-function">start</span><span class="token-punctuation">();</span>
+    <!-- Right column — Copy -->
+    <div class="flex flex-col items-center min-[1101px]:items-start">
+      <!-- Eyebrow -->
+      <span
+        class="hero-stagger-2 mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.24em] text-amber-400"
+      >
+        <span
+          class="inline-block h-px w-[22px] bg-amber-400"
+          aria-hidden="true"></span>
+        WorkerBee Framework
+      </span>
 
-<span class="token-property">bot</span><span class="token-punctuation">.</span><span class="token-property">observe</span>
-  <span class="token-punctuation">.</span><span class="token-function">onWhaleAlert</span><span class="token-punctuation">(</span><span class="token-property">bot</span><span class="token-punctuation">.</span><span class="token-property">chain</span><span class="token-punctuation">.</span><span class="token-function">hiveCoins</span><span class="token-punctuation">(</span><span class="token-number">1000</span><span class="token-punctuation">))</span>
-  <span class="token-punctuation">.</span><span class="token-function">subscribe</span><span class="token-punctuation">(&#123;</span>
-    <span class="token-function">next</span><span class="token-punctuation">:</span> <span class="token-punctuation">(</span><span class="token-property">data</span><span class="token-punctuation">)</span> <span class="token-keyword">=&gt;</span> <span class="token-punctuation">&#123;</span>
-      <span class="token-property">console</span><span class="token-punctuation">.</span><span class="token-function">log</span><span class="token-punctuation">(</span><span class="token-string">"Whale:"</span><span class="token-punctuation">,</span> <span class="token-property">data</span><span class="token-punctuation">.</span><span class="token-property">whaleOperations</span><span class="token-punctuation">);</span>
-    <span class="token-punctuation">&#125;</span>
-  <span class="token-punctuation">&#125;);</span></code></pre>
+      <!-- Headline -->
+      <h1
+        id="hero-title"
+        class="hero-stagger-3 mb-6 font-extrabold leading-[0.95] tracking-[-0.035em]"
+        style="font-size: clamp(3rem, 6vw, 5.75rem);"
+      >
+        Reactive.<br />
+        Typed.<br />
+        <span class="text-stone-500">Real-time.</span>
+      </h1>
+
+      <!-- Lede -->
+      <p class="hero-stagger-4 mb-8 max-w-[480px] text-lg text-stone-400">
+        Production-grade framework for Hive blockchain. Type-safe APIs, reactive
+        state, real-time data streaming.
+      </p>
+
+      <!-- CTA row -->
+      <div class="hero-stagger-5 flex items-center gap-4">
+        <a
+          href="#get-started"
+          class="rounded-lg bg-amber-500 px-7 py-4 font-semibold text-stone-950 transition hover:bg-amber-400"
+        >
+          Get Started
+        </a>
+        <a
+          href="https://gitlab.syncad.com/hive/workerbee"
+          class="border-b border-amber-400/40 font-mono text-sm text-amber-400 transition hover:border-amber-400"
+        >
+          View on GitLab &rarr;
+        </a>
       </div>
-      <figcaption class="sr-only">A code example showing how to set up a whale alert observer that triggers when transfers exceed 1000 HIVE.</figcaption>
-    </figure>
+    </div>
   </div>
+
 </section>

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/jetbrains-mono";
 
 /* ===== THEME TOKENS ===== */
 @theme {
@@ -25,7 +26,7 @@
   --color-social: #10B981;
   --color-security: #EF4444;
   --font-display: 'Geist Variable', system-ui, -apple-system, sans-serif;
-  --font-code: 'Geist Mono Variable', 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --font-code: 'JetBrains Mono Variable', 'Geist Mono Variable', 'Fira Code', ui-monospace, monospace;
 }
 
 /* ===== BASE ===== */

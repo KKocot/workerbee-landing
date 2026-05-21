@@ -185,17 +185,18 @@ body {
 
 /* ===== FEATURES CAROUSEL ===== */
 .feature-carousel {
-  position: relative;
-  min-height: 0;
+  display: grid;
 }
 .feature-slide {
-  display: none;
+  grid-area: 1 / 1;
   opacity: 0;
-  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  visibility: hidden;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 300ms;
 }
 .feature-slide--active {
-  display: block;
   opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0s;
 }
 .feature-slide-inner {
   display: grid;
@@ -214,40 +215,6 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
   }
-}
-
-/* Feature dot navigation */
-.feature-dot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  border: 1px solid var(--color-border-default);
-  background: transparent;
-  cursor: pointer;
-  transition: all 200ms ease-out;
-}
-.feature-dot:hover {
-  border-color: var(--color-amber-500);
-  background: var(--color-amber-muted);
-}
-.feature-dot--active,
-.feature-dot[aria-pressed="true"] {
-  border-color: var(--color-amber-500);
-  background: var(--color-amber-500);
-}
-.feature-dot--active .feature-dot-number,
-.feature-dot[aria-pressed="true"] .feature-dot-number {
-  color: #0A0A0A;
-}
-.feature-dot-number {
-  font-family: var(--font-code);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  transition: color 200ms ease-out;
 }
 
 /* ===== RESPONSIVE GRIDS ===== */
@@ -276,42 +243,18 @@ body {
 
 /* ===== USE CASES CAROUSEL ===== */
 .usecase-carousel {
-  position: relative;
-  min-height: 0;
+  display: grid;
 }
 .usecase-panel {
-  display: none;
+  grid-area: 1 / 1;
   opacity: 0;
-  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  visibility: hidden;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 300ms;
 }
 .usecase-panel--active {
-  display: block;
   opacity: 1;
-}
-
-/* Use case text tabs */
-.usecase-tab {
-  padding: 0.5rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  background: transparent;
-  border: 1px solid var(--color-border-default);
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition: all 200ms ease-out;
-  white-space: nowrap;
-}
-.usecase-tab:hover {
-  color: var(--color-text-secondary);
-  border-color: var(--color-border-hover);
-  background: var(--color-bg-elevated);
-}
-.usecase-tab[aria-selected="true"] {
-  color: #0A0A0A;
-  background: var(--color-amber-500);
-  border-color: var(--color-amber-500);
-  font-weight: 600;
+  visibility: visible;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0s;
 }
 
 /* ===== REDUCED MOTION ===== */

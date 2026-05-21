@@ -1,5 +1,5 @@
 ---
-// Features section - Carousel showcasing key WorkerBee capabilities (one at a time)
+import HexNav from './HexNav.astro';
 
 interface Feature {
   title: string;
@@ -66,26 +66,26 @@ const features: Feature[] = [
 ];
 ---
 
-<section id="features" aria-labelledby="features-title" class="mx-auto max-w-[1200px] px-6 py-32">
+<section id="features" aria-labelledby="features-title" class="min-h-screen flex flex-col justify-center mx-auto max-w-[1200px] px-6 py-32">
   <div class="reveal mb-12 text-center">
     <h2 id="features-title" class="text-h1 mb-4 font-bold tracking-tight text-text-primary" style="letter-spacing: -0.02em;">Built for Serious Bots</h2>
     <p class="mx-auto max-w-[640px] text-lg leading-relaxed text-text-secondary">Everything you need to build production-grade blockchain observers. From reactive streams to type-safe filters — all in one framework.</p>
   </div>
 
-  <!-- Numbered dot navigation -->
-  <nav class="reveal mb-10 flex justify-center gap-2" aria-label="Feature navigation" id="features-nav">
-    {features.map((feature, index) => (
-      <button
-        type="button"
-        class="feature-dot"
-        data-feature-index={index}
-        aria-label={`Feature ${index + 1}: ${feature.title}`}
-        aria-pressed={index === 0 ? "true" : "false"}
-      >
-        <span class="feature-dot-number">{String(index + 1).padStart(2, "0")}</span>
-      </button>
-    ))}
-  </nav>
+  <div class="reveal mb-10 flex justify-center">
+    <HexNav
+      items={[
+        { num: "01", label: "OBS" },
+        { num: "02", label: "FLT" },
+        { num: "03", label: "HST" },
+        { num: "04", label: "CTX" },
+        { num: "05", label: "TYP" },
+        { num: "06", label: "BCT" }
+      ]}
+      navId="features-hex"
+      ariaLabel="Feature navigation"
+    />
+  </div>
 
   <!-- Feature slides -->
   <div class="feature-carousel reveal" id="features-carousel">
@@ -97,7 +97,6 @@ const features: Feature[] = [
       >
         <div class="feature-slide-inner">
           <div class="feature-text">
-            <span class="mb-3 inline-block font-[--font-code] text-sm font-semibold text-amber-500">{String(index + 1).padStart(2, "0")}</span>
             <h3 class="mb-3 text-2xl font-bold text-text-primary">{feature.title}</h3>
             <p class="max-w-[480px] text-base leading-relaxed text-text-secondary">{feature.description}</p>
           </div>
@@ -121,16 +120,9 @@ const features: Feature[] = [
 </section>
 
 <script>
-  const nav = document.getElementById('features-nav')!;
-  const dots = nav.querySelectorAll<HTMLButtonElement>('.feature-dot');
   const slides = document.querySelectorAll<HTMLDivElement>('[data-feature-slide]');
 
   function switchFeature(index: number) {
-    dots.forEach((dot, i) => {
-      dot.setAttribute('aria-pressed', String(i === index));
-      dot.classList.toggle('feature-dot--active', i === index);
-    });
-
     slides.forEach((slide, i) => {
       const isActive = i === index;
       slide.setAttribute('aria-hidden', String(!isActive));
@@ -143,34 +135,11 @@ const features: Feature[] = [
     });
   }
 
-  // Initialize first dot as active
-  dots[0]?.classList.add('feature-dot--active');
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const index = Number(dot.dataset.featureIndex);
+  const featuresHex = document.getElementById('features-hex');
+  if (featuresHex) {
+    featuresHex.addEventListener('hexnav:change', (e) => {
+      const index = (e as CustomEvent).detail.index;
       switchFeature(index);
     });
-  });
-
-  // Keyboard navigation
-  nav.addEventListener('keydown', (e) => {
-    const current = document.activeElement as HTMLButtonElement;
-    const currentIndex = Number(current?.dataset.featureIndex);
-    if (isNaN(currentIndex)) return;
-
-    let newIndex = currentIndex;
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      newIndex = (currentIndex + 1) % dots.length;
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      newIndex = (currentIndex - 1 + dots.length) % dots.length;
-    }
-
-    if (newIndex !== currentIndex) {
-      switchFeature(newIndex);
-      dots[newIndex]?.focus();
-    }
-  });
+  }
 </script>

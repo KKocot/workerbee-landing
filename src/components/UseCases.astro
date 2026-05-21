@@ -1,4 +1,5 @@
 ---
+import HexNav from './HexNav.astro';
 // Use Cases section - Carousel with text tab navigation
 
 interface UseCase {
@@ -132,42 +133,36 @@ const useCases: UseCase[] = [
 const codeHtmlMap = useCases.map((uc) => renderCode(uc.lines));
 ---
 
-<section id="use-cases" aria-labelledby="use-cases-title" class="mx-auto max-w-[900px] px-6 py-32">
+<section id="use-cases" aria-labelledby="use-cases-title" class="min-h-screen flex flex-col justify-center mx-auto max-w-[900px] px-6 py-32">
   <div class="reveal mb-12 text-center">
     <h2 id="use-cases-title" class="text-h1 mb-4 font-bold tracking-tight text-text-primary" style="letter-spacing: -0.02em;">Real-World Use Cases</h2>
     <p class="mx-auto max-w-[640px] text-lg leading-relaxed text-text-secondary">From whale tracking to custom bots — see how WorkerBee handles common blockchain monitoring scenarios in just a few lines of code.</p>
   </div>
 
-  <!-- Text tab navigation -->
-  <div role="tablist" aria-label="Use case examples" class="reveal mb-10 flex flex-wrap justify-center gap-1" id="usecase-tablist">
-    {useCases.map((useCase, index) => (
-      <button
-        role="tab"
-        aria-selected={index === 0 ? "true" : "false"}
-        tabindex={index === 0 ? 0 : -1}
-        aria-controls={`usecase-panel-${index}`}
-        class="usecase-tab"
-        data-usecase-tab={index}
-      >
-        {useCase.title}
-      </button>
-    ))}
+  <div class="reveal mb-10 flex justify-center">
+    <HexNav
+      items={[
+        { num: "01", label: "WHL" },
+        { num: "02", label: "ACC" },
+        { num: "03", label: "HST" },
+        { num: "04", label: "BOT" }
+      ]}
+      navId="usecases-hex"
+      ariaLabel="Use case navigation"
+    />
   </div>
 
   <!-- Use case panels -->
   <div class="usecase-carousel reveal" id="usecase-carousel">
     {useCases.map((useCase, index) => (
       <div
-        role="tabpanel"
-        id={`usecase-panel-${index}`}
         class:list={["usecase-panel", { "usecase-panel--active": index === 0 }]}
         data-usecase-panel={index}
         aria-hidden={index !== 0 ? "true" : "false"}
       >
         <article>
           <div class="usecase-header mb-6 text-center">
-            <span class="font-[--font-code] text-sm font-semibold text-amber-500">{String(index + 1).padStart(2, "0")}</span>
-            <h3 class="text-xl font-bold text-text-primary mt-2">{useCase.title}</h3>
+            <h3 class="text-xl font-bold text-text-primary">{useCase.title}</h3>
             <p class="mx-auto mt-2 max-w-[600px] text-base leading-relaxed text-text-secondary">{useCase.description}</p>
           </div>
           <figure role="region" aria-label={`Code example: ${useCase.filename}`}>
@@ -189,18 +184,9 @@ const codeHtmlMap = useCases.map((uc) => renderCode(uc.lines));
 </section>
 
 <script>
-  const tablist = document.getElementById('usecase-tablist')!;
-  const tabs = tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]');
   const panels = document.querySelectorAll<HTMLDivElement>('[data-usecase-panel]');
-  const tabCount = tabs.length;
 
-  function switchUseCase(index: number) {
-    tabs.forEach((tab, i) => {
-      const isActive = i === index;
-      tab.setAttribute('aria-selected', String(isActive));
-      tab.tabIndex = isActive ? 0 : -1;
-    });
-
+  function showPanel(index: number) {
     panels.forEach((panel, i) => {
       const isActive = i === index;
       panel.setAttribute('aria-hidden', String(!isActive));
@@ -213,31 +199,11 @@ const codeHtmlMap = useCases.map((uc) => renderCode(uc.lines));
     });
   }
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const index = Number(tab.dataset.usecaseTab);
-      switchUseCase(index);
+  const usecasesHex = document.getElementById('usecases-hex');
+  if (usecasesHex) {
+    usecasesHex.addEventListener('hexnav:change', (e) => {
+      const index = (e as CustomEvent).detail.index;
+      showPanel(index);
     });
-  });
-
-  // Arrow key navigation
-  tablist.addEventListener('keydown', (e) => {
-    const currentTab = document.activeElement as HTMLButtonElement;
-    const currentIndex = Number(currentTab?.dataset.usecaseTab);
-    if (isNaN(currentIndex)) return;
-
-    let newIndex = currentIndex;
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      newIndex = (currentIndex + 1) % tabCount;
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      newIndex = (currentIndex - 1 + tabCount) % tabCount;
-    }
-
-    if (newIndex !== currentIndex) {
-      switchUseCase(newIndex);
-      tabs[newIndex]?.focus();
-    }
-  });
+  }
 </script>

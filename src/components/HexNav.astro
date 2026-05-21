@@ -1,0 +1,235 @@
+---
+interface Props {
+  items: { num: string; label: string }[];
+  navId: string;
+  ariaLabel: string;
+}
+
+const { items, navId, ariaLabel } = Astro.props;
+---
+
+<nav class="hex-chain connected" id={navId} role="tablist" aria-label={ariaLabel}>
+  {items.map((item, i) => (
+    <button
+      class:list={["hex", { on: i === 0 }]}
+      role="tab"
+      data-i={i}
+      aria-selected={i === 0 ? "true" : "false"}
+    >
+      <div class="face">
+        <span class="num">{item.num}</span>
+        <span class="lbl">{item.label}</span>
+      </div>
+    </button>
+  ))}
+</nav>
+
+<style>
+  .hex-chain {
+    --hex-size: 84px;
+    --hex-h: 96px;
+    --hex-gap: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    position: relative;
+  }
+
+  .hex {
+    width: var(--hex-size);
+    height: var(--hex-h);
+    position: relative;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+  }
+
+  .hex-chain.connected .hex + .hex {
+    margin-left: var(--hex-gap);
+  }
+
+  .hex .face {
+    position: absolute;
+    inset: 0;
+    background: var(--color-bg-surface);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.125rem;
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+  }
+
+  .hex .face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-border-default);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    z-index: -1;
+    transition: background 0.25s;
+  }
+
+  .hex .face::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    background: var(--color-bg-surface);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    z-index: -1;
+    transition: background 0.25s;
+  }
+
+  .hex .num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hex .lbl {
+    font-family: var(--font-code);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-amber-500);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hex:hover:not(.on) .face {
+    background: var(--color-bg-elevated);
+  }
+
+  .hex:hover:not(.on) .face::after {
+    background: var(--color-bg-elevated);
+  }
+
+  .hex:hover:not(.on) .face::before {
+    background: var(--color-border-hover);
+  }
+
+  .hex:hover:not(.on) .lbl {
+    color: var(--color-text-primary);
+  }
+
+  .hex.on .face::before {
+    background: var(--color-amber-500);
+  }
+
+  .hex.on .face::after {
+    background: var(--color-amber-500);
+  }
+
+  .hex.on .face {
+    background: var(--color-amber-500);
+  }
+
+  .hex.on .num,
+  .hex.on .lbl {
+    color: #0a0a0a;
+  }
+
+  .hex.on .face {
+    transform: translateY(-4px);
+  }
+
+  .hex:focus-visible {
+    outline: none;
+  }
+
+  .hex:focus-visible .face::before {
+    background: var(--color-amber-500);
+  }
+
+  .hex-chain.connected .hex:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: var(--hex-gap);
+    height: 1px;
+    border-top: 1px dashed var(--color-border-default);
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+
+  .hex-chain.connected .hex.done:not(:last-child)::after,
+  .hex-chain.connected .hex.on:not(:last-child)::after {
+    border-top-color: rgba(245, 158, 11, 0.4);
+  }
+
+  @media (max-width: 768px) {
+    .hex-chain {
+      --hex-size: 64px;
+      --hex-h: 74px;
+      --hex-gap: 12px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hex-chain {
+      --hex-size: 46px;
+      --hex-h: 53px;
+      --hex-gap: 6px;
+    }
+    .hex .lbl {
+      font-size: 7px;
+    }
+    .hex .num {
+      font-size: 11px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".hex-chain").forEach((nav) => {
+    const hexes = nav.querySelectorAll<HTMLButtonElement>(".hex");
+    const count = hexes.length;
+
+    function activate(index: number) {
+      index = ((index % count) + count) % count;
+      hexes.forEach((h, i) => {
+        h.classList.toggle("on", i === index);
+        h.classList.toggle("done", i < index);
+        h.setAttribute("aria-selected", String(i === index));
+      });
+      nav.dispatchEvent(
+        new CustomEvent("hexnav:change", {
+          detail: { index },
+          bubbles: true,
+        })
+      );
+    }
+
+    hexes.forEach((h) => {
+      h.addEventListener("click", () => activate(Number(h.dataset.i)));
+    });
+
+    nav.addEventListener("keydown", (e) => {
+      const current = nav.querySelector<HTMLButtonElement>(".hex.on");
+      if (!current) return;
+      const ci = Number(current.dataset.i);
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        activate(ci + 1);
+        hexes[((ci + 1) % count + count) % count]?.focus();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        activate(ci - 1);
+        hexes[((ci - 1) % count + count) % count]?.focus();
+      }
+    });
+  });
+</script>

@@ -1,0 +1,176 @@
+---
+// Features section - Carousel showcasing key WorkerBee capabilities (one at a time)
+
+interface Feature {
+  title: string;
+  description: string;
+  filename: string;
+  code: string;
+}
+
+const features: Feature[] = [
+  {
+    title: "Observable API",
+    description:
+      "Reactive, RxJS-style event streams. No polling loops, no callbacks hell. Subscribe to blockchain events and process them with familiar Observable patterns.",
+    filename: "observe.ts",
+    code: `<span class="token-property">bee</span><span class="token-punctuation">.</span><span class="token-property">observe</span>
+  <span class="token-punctuation">.</span><span class="token-function">onTransfer</span><span class="token-punctuation">()</span>
+  <span class="token-punctuation">.</span><span class="token-function">subscribe</span><span class="token-punctuation">(</span><span class="token-property">tx</span> <span class="token-keyword">=&gt;</span> <span class="token-property">console</span><span class="token-punctuation">.</span><span class="token-function">log</span><span class="token-punctuation">(</span><span class="token-property">tx</span><span class="token-punctuation">));</span>`,
+  },
+  {
+    title: "Filter Composition",
+    description:
+      "Combine filters with .or and .and operators for complex conditions. Build precise event matchers from simple, reusable building blocks.",
+    filename: "compose.ts",
+    code: `<span class="token-keyword">const</span> <span class="token-property">combined</span> <span class="token-punctuation">=</span> <span class="token-property">filter1</span>
+  <span class="token-punctuation">.</span><span class="token-function">or</span><span class="token-punctuation">(</span><span class="token-property">filter2</span><span class="token-punctuation">)</span>
+  <span class="token-punctuation">.</span><span class="token-function">and</span><span class="token-punctuation">(</span><span class="token-property">filter3</span><span class="token-punctuation">);</span>`,
+  },
+  {
+    title: "Historical + Live",
+    description:
+      "Process past operations, then seamlessly switch to real-time. Replay history from any block, then continue with live data — no gaps, no duplicates.",
+    filename: "history.ts",
+    code: `<span class="token-property">bee</span>
+  <span class="token-punctuation">.</span><span class="token-function">providePastOperations</span><span class="token-punctuation">(</span><span class="token-property">fromBlock</span><span class="token-punctuation">)</span>
+  <span class="token-punctuation">.</span><span class="token-function">subscribe</span><span class="token-punctuation">(</span><span class="token-property">op</span> <span class="token-keyword">=&gt;</span> <span class="token-function">process</span><span class="token-punctuation">(</span><span class="token-property">op</span><span class="token-punctuation">));</span>`,
+  },
+  {
+    title: "Shared Evaluation Context",
+    description:
+      "Multiple observers share data providers. Zero duplicate queries. Ten observers watching different events still make just one query per block.",
+    filename: "shared-context.ts",
+    code: `<span class="token-comment">// 10 observers, 1 query per block</span>
+<span class="token-keyword">const</span> <span class="token-property">ctx</span> <span class="token-punctuation">=</span> <span class="token-property">bee</span><span class="token-punctuation">.</span><span class="token-property">sharedContext</span><span class="token-punctuation">;</span>
+<span class="token-property">ctx</span><span class="token-punctuation">.</span><span class="token-property">providers</span><span class="token-punctuation">.</span><span class="token-property">length</span><span class="token-punctuation">;</span> <span class="token-comment">// 7 — shared across all</span>`,
+  },
+  {
+    title: "Type-Safe Filters",
+    description:
+      "25+ built-in filters, fully typed with TypeScript. Custom filters via plugin API. Every event payload is strongly typed — autocomplete everywhere.",
+    filename: "typed-filters.ts",
+    code: `<span class="token-property">bee</span><span class="token-punctuation">.</span><span class="token-property">observe</span>
+  <span class="token-punctuation">.</span><span class="token-function">onAccountFullManabar</span><span class="token-punctuation">&lt;</span><span class="token-type">&#123; account: string &#125;</span><span class="token-punctuation">&gt;();</span>
+<span class="token-comment">// ^? Observable&lt;AccountManabarData&gt;</span>`,
+  },
+  {
+    title: "Transaction Broadcasting",
+    description:
+      "Build and broadcast transactions directly from your bot. Complete lifecycle — observe events, react, and push transactions back to the chain.",
+    filename: "broadcast.ts",
+    code: `<span class="token-keyword">const</span> <span class="token-property">tx</span> <span class="token-punctuation">=</span> <span class="token-property">bee</span><span class="token-punctuation">.</span><span class="token-property">chain</span><span class="token-punctuation">.</span><span class="token-function">createTransaction</span><span class="token-punctuation">();</span>
+<span class="token-property">tx</span><span class="token-punctuation">.</span><span class="token-function">pushOperation</span><span class="token-punctuation">(</span><span class="token-property">transfer</span><span class="token-punctuation">);</span>
+<span class="token-keyword">await</span> <span class="token-property">bee</span><span class="token-punctuation">.</span><span class="token-function">broadcast</span><span class="token-punctuation">(</span><span class="token-property">tx</span><span class="token-punctuation">);</span>`,
+  },
+];
+---
+
+<section id="features" aria-labelledby="features-title" class="mx-auto max-w-[1200px] px-6 py-32">
+  <div class="reveal mb-12 text-center">
+    <h2 id="features-title" class="text-h1 mb-4 font-bold tracking-tight text-text-primary" style="letter-spacing: -0.02em;">Built for Serious Bots</h2>
+    <p class="mx-auto max-w-[640px] text-lg leading-relaxed text-text-secondary">Everything you need to build production-grade blockchain observers. From reactive streams to type-safe filters — all in one framework.</p>
+  </div>
+
+  <!-- Numbered dot navigation -->
+  <nav class="reveal mb-10 flex justify-center gap-2" aria-label="Feature navigation" id="features-nav">
+    {features.map((feature, index) => (
+      <button
+        type="button"
+        class="feature-dot"
+        data-feature-index={index}
+        aria-label={`Feature ${index + 1}: ${feature.title}`}
+        aria-pressed={index === 0 ? "true" : "false"}
+      >
+        <span class="feature-dot-number">{String(index + 1).padStart(2, "0")}</span>
+      </button>
+    ))}
+  </nav>
+
+  <!-- Feature slides -->
+  <div class="feature-carousel reveal" id="features-carousel">
+    {features.map((feature, index) => (
+      <div
+        class:list={["feature-slide", { "feature-slide--active": index === 0 }]}
+        data-feature-slide={index}
+        aria-hidden={index !== 0 ? "true" : "false"}
+      >
+        <div class="feature-slide-inner">
+          <div class="feature-text">
+            <span class="mb-3 inline-block font-[--font-code] text-sm font-semibold text-amber-500">{String(index + 1).padStart(2, "0")}</span>
+            <h3 class="mb-3 text-2xl font-bold text-text-primary">{feature.title}</h3>
+            <p class="max-w-[480px] text-base leading-relaxed text-text-secondary">{feature.description}</p>
+          </div>
+
+          <figure role="region" aria-label={`Code example: ${feature.filename}`} class="feature-code">
+            <div class="code-block">
+              <div class="code-topbar">
+                <span class="code-dot bg-[#EF4444]" aria-hidden="true"></span>
+                <span class="code-dot bg-[#FBBF24]" aria-hidden="true"></span>
+                <span class="code-dot bg-[#10B981]" aria-hidden="true"></span>
+                <span class="mx-auto font-[--font-code] text-[0.8125rem] text-text-muted">{feature.filename}</span>
+              </div>
+              <pre class="m-0 overflow-x-auto px-6 py-5"><code class="font-[--font-code] text-[0.9375rem] leading-[1.7]" set:html={feature.code} /></pre>
+            </div>
+            <figcaption class="sr-only">{feature.title} code example</figcaption>
+          </figure>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const nav = document.getElementById('features-nav')!;
+  const dots = nav.querySelectorAll<HTMLButtonElement>('.feature-dot');
+  const slides = document.querySelectorAll<HTMLDivElement>('[data-feature-slide]');
+
+  function switchFeature(index: number) {
+    dots.forEach((dot, i) => {
+      dot.setAttribute('aria-pressed', String(i === index));
+      dot.classList.toggle('feature-dot--active', i === index);
+    });
+
+    slides.forEach((slide, i) => {
+      const isActive = i === index;
+      slide.setAttribute('aria-hidden', String(!isActive));
+
+      if (isActive) {
+        slide.classList.add('feature-slide--active');
+      } else {
+        slide.classList.remove('feature-slide--active');
+      }
+    });
+  }
+
+  // Initialize first dot as active
+  dots[0]?.classList.add('feature-dot--active');
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const index = Number(dot.dataset.featureIndex);
+      switchFeature(index);
+    });
+  });
+
+  // Keyboard navigation
+  nav.addEventListener('keydown', (e) => {
+    const current = document.activeElement as HTMLButtonElement;
+    const currentIndex = Number(current?.dataset.featureIndex);
+    if (isNaN(currentIndex)) return;
+
+    let newIndex = currentIndex;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      newIndex = (currentIndex + 1) % dots.length;
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      newIndex = (currentIndex - 1 + dots.length) % dots.length;
+    }
+
+    if (newIndex !== currentIndex) {
+      switchFeature(newIndex);
+      dots[newIndex]?.focus();
+    }
+  });
+</script>

@@ -1,0 +1,243 @@
+---
+// Use Cases section - Carousel with text tab navigation
+
+interface UseCase {
+  title: string;
+  description: string;
+  filename: string;
+  lines: CodeLine[];
+}
+
+interface CodeLine {
+  spans: CodeSpan[];
+}
+
+interface CodeSpan {
+  text: string;
+  class?: string;
+}
+
+const kw = "token-keyword";
+const str = "token-string";
+const fn = "token-function";
+const tp = "token-type";
+const pr = "token-property";
+const pn = "token-punctuation";
+const cm = "token-comment";
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderCode(lines: CodeLine[]): string {
+  return lines
+    .map((line) => {
+      if (line.spans.length === 0) return "";
+      return line.spans
+        .map((span) =>
+          span.class
+            ? `<span class="${span.class}">${escapeHtml(span.text)}</span>`
+            : escapeHtml(span.text)
+        )
+        .join("");
+    })
+    .join("\n");
+}
+
+const useCases: UseCase[] = [
+  {
+    title: "Whale Alert",
+    description:
+      "Monitor large transfers on Hive blockchain in real-time. Get notified when transfers exceed your threshold.",
+    filename: "whale-alert.ts",
+    lines: [
+      { spans: [{ text: "import", class: kw }, { text: " { " }, { text: "WorkerBee", class: tp }, { text: " } " }, { text: "from", class: kw }, { text: " " }, { text: '"@hiveio/workerbee"', class: str }, { text: ";", class: pn }] },
+      { spans: [] },
+      { spans: [{ text: "const", class: kw }, { text: " " }, { text: "bee", class: pr }, { text: " = ", class: pn }, { text: "new", class: kw }, { text: " " }, { text: "WorkerBee", class: tp }, { text: "();", class: pn }] },
+      { spans: [{ text: "bee", class: pr }, { text: ".", class: pn }, { text: "start", class: fn }, { text: "();", class: pn }] },
+      { spans: [] },
+      { spans: [{ text: "bee", class: pr }, { text: ".", class: pn }, { text: "observe", class: pr }] },
+      { spans: [{ text: "  .", class: pn }, { text: "onTransfer", class: fn }, { text: "()", class: pn }] },
+      { spans: [{ text: "  .", class: pn }, { text: "filter", class: fn }, { text: "(", class: pn }, { text: "tx", class: pr }, { text: " => ", class: kw }, { text: "tx", class: pr }, { text: ".", class: pn }, { text: "amount", class: pr }, { text: ".", class: pn }, { text: "gte", class: fn }, { text: "(", class: pn }, { text: '"100000.000 HIVE"', class: str }, { text: "))", class: pn }] },
+      { spans: [{ text: "  .", class: pn }, { text: "subscribe", class: fn }, { text: "(", class: pn }, { text: "tx", class: pr }, { text: " => ", class: kw }, { text: "{", class: pn }] },
+      { spans: [{ text: "    " }, { text: "notify", class: fn }, { text: "(", class: pn }, { text: "`${", class: str }, { text: "tx", class: pr }, { text: ".", class: pn }, { text: "from", class: pr }, { text: "}", class: str }, { text: " > ", class: str }, { text: "${", class: str }, { text: "tx", class: pr }, { text: ".", class: pn }, { text: "to", class: pr }, { text: "}", class: str }, { text: ": ", class: str }, { text: "${", class: str }, { text: "tx", class: pr }, { text: ".", class: pn }, { text: "amount", class: pr }, { text: "}`", class: str }, { text: ");", class: pn }] },
+      { spans: [{ text: "  }", class: pn }, { text: ");", class: pn }] },
+    ],
+  },
+  {
+    title: "Account Monitor",
+    description:
+      "Watch all operations affecting specific accounts. Track votes, transfers, and delegations in one stream.",
+    filename: "account-watcher.ts",
+    lines: [
+      { spans: [{ text: "import", class: kw }, { text: " { " }, { text: "WorkerBee", class: tp }, { text: " } " }, { text: "from", class: kw }, { text: " " }, { text: '"@hiveio/workerbee"', class: str }, { text: ";", class: pn }] },
+      { spans: [] },
+      { spans: [{ text: "const", class: kw }, { text: " " }, { text: "bee", class: pr }, { text: " = ", class: pn }, { text: "new", class: kw }, { text: " " }, { text: "WorkerBee", class: tp }, { text: "();", class: pn }] },
+      { spans: [{ text: "bee", class: pr }, { text: ".", class: pn }, { text: "start", class: fn }, { text: "();", class: pn }] },
+      { spans: [] },
+      { spans: [{ text: "bee", class: pr }, { text: ".", class: pn }, { text: "observe", class: pr }] },
+      { spans: [{ text: "  .", class: pn }, { text: "onImpactedAccounts", class: fn }, { text: "([", class: pn }, { text: '"alice"', class: str }, { text: ", ", class: pn }, { text: '"bob"', class: str }, { text: "])", class: pn }] },
+      { spans: [{ text: "  .", class: pn }, { text: "subscribe", class: fn }, { text: "(", class: pn }, { text: "op", class: pr }, { text: " => ", class: kw }, { text: "{", class: pn }] },
+      { spans: [{ text: "    " }, { text: "log", class: fn }, { text: "(", class: pn }, { text: "`${", class: str }, { text: "op", class: pr }, { text: ".", class: pn }, { text: "type", class: pr }, { text: "}", class: str }, { text: " on ", class: str }, { text: "${", class: str }, { text: "op", class: pr }, { text: ".", class: pn }, { text: "account", class: pr }, { text: "}`", class: str }, { text: ");", class: pn }] },
+      { spans: [{ text: "  }", class: pn }, { text: ");", class: pn }] },
+    ],
+  },
+  {
+    title: "Historical Analysis",
+    description:
+      "Process past blockchain operations, then seamlessly transition to real-time monitoring without missing a single block.",
+    filename: "historical-sync.ts",
+    lines: [
+      { spans: [{ text: "import", class: kw }, { text: " { " }, { text: "WorkerBee", class: tp }, { text: " } " }, { text: "from", class: kw }, { text: " " }, { text: '"@hiveio/workerbee"', class: str }, { text: ";", class: pn }] },
+      { spans: [] },
+      { spans: [{ text: "const", class: kw }, { text: " " }, { text: "bee", class: pr }, { text: " = ", class: pn }, { text: "new", class: kw }, { text: " " }, { text: "WorkerBee", class: tp }, { text: "();", class: pn }] },
+      { spans: [{ text: "bee", class: pr }, { text: ".", class: pn }, { text: "start", class: fn }, { text: "();", class: pn }] },
+      { spans: [] },
+      { spans: [{ text: "bee", class: pr }, { text: ".", class: pn }, { text: "observe", class: pr }] },
+      { spans: [{ text: "  .", class: pn }, { text: "providePastOperations", class: fn }, { text: "(", class: pn }, { text: "startBlock", class: pr }, { text: ")", class: pn }] },
+      { spans: [{ text: "  .", class: pn }, { text: "onTransfer", class: fn }, { text: "()", class: pn }] },
+      { spans: [{ text: "  .", class: pn }, { text: "subscribe", class: fn }, { text: "(", class: pn }, { text: "tx", class: pr }, { text: " => ", class: kw }, { text: "{", class: pn }] },
+      { spans: [{ text: "    " }, { text: "// Processes historical, then switches to live", class: cm }] },
+      { spans: [{ text: "    " }, { text: "db", class: pr }, { text: ".", class: pn }, { text: "insert", class: fn }, { text: "(", class: pn }, { text: "tx", class: pr }, { text: ");", class: pn }] },
+      { spans: [{ text: "  }", class: pn }, { text: ");", class: pn }] },
+    ],
+  },
+  {
+    title: "Custom Bot",
+    description:
+      "Build automated bots that react to events and broadcast transactions back to the blockchain.",
+    filename: "voting-bot.ts",
+    lines: [
+      { spans: [{ text: "import", class: kw }, { text: " { " }, { text: "WorkerBee", class: tp }, { text: " } " }, { text: "from", class: kw }, { text: " " }, { text: '"@hiveio/workerbee"', class: str }, { text: ";", class: pn }] },
+      { spans: [] },
+      { spans: [{ text: "const", class: kw }, { text: " " }, { text: "bee", class: pr }, { text: " = ", class: pn }, { text: "new", class: kw }, { text: " " }, { text: "WorkerBee", class: tp }, { text: "();", class: pn }] },
+      { spans: [{ text: "bee", class: pr }, { text: ".", class: pn }, { text: "start", class: fn }, { text: "();", class: pn }] },
+      { spans: [] },
+      { spans: [{ text: "bee", class: pr }, { text: ".", class: pn }, { text: "observe", class: pr }] },
+      { spans: [{ text: "  .", class: pn }, { text: "onPost", class: fn }, { text: "()", class: pn }] },
+      { spans: [{ text: "  .", class: pn }, { text: "filter", class: fn }, { text: "(", class: pn }, { text: "post", class: pr }, { text: " => ", class: kw }, { text: "post", class: pr }, { text: ".", class: pn }, { text: "tags", class: pr }, { text: ".", class: pn }, { text: "includes", class: fn }, { text: "(", class: pn }, { text: '"hive"', class: str }, { text: "))", class: pn }] },
+      { spans: [{ text: "  .", class: pn }, { text: "subscribe", class: fn }, { text: "(", class: pn }, { text: "async", class: kw }, { text: " (", class: pn }, { text: "post", class: pr }, { text: ")", class: pn }, { text: " => ", class: kw }, { text: "{", class: pn }] },
+      { spans: [{ text: "    " }, { text: "await", class: kw }, { text: " " }, { text: "bee", class: pr }, { text: ".", class: pn }, { text: "broadcast", class: fn }, { text: "(", class: pn }] },
+      { spans: [{ text: "      " }, { text: "vote", class: fn }, { text: "(", class: pn }, { text: '"mybot"', class: str }, { text: ", ", class: pn }, { text: "post", class: pr }, { text: ".", class: pn }, { text: "author", class: pr }, { text: ", ", class: pn }, { text: "post", class: pr }, { text: ".", class: pn }, { text: "permlink", class: pr }, { text: ")", class: pn }] },
+      { spans: [{ text: "    )", class: pn }, { text: ";", class: pn }] },
+      { spans: [{ text: "  }", class: pn }, { text: ");", class: pn }] },
+    ],
+  },
+];
+
+const codeHtmlMap = useCases.map((uc) => renderCode(uc.lines));
+---
+
+<section id="use-cases" aria-labelledby="use-cases-title" class="mx-auto max-w-[900px] px-6 py-32">
+  <div class="reveal mb-12 text-center">
+    <h2 id="use-cases-title" class="text-h1 mb-4 font-bold tracking-tight text-text-primary" style="letter-spacing: -0.02em;">Real-World Use Cases</h2>
+    <p class="mx-auto max-w-[640px] text-lg leading-relaxed text-text-secondary">From whale tracking to custom bots — see how WorkerBee handles common blockchain monitoring scenarios in just a few lines of code.</p>
+  </div>
+
+  <!-- Text tab navigation -->
+  <div role="tablist" aria-label="Use case examples" class="reveal mb-10 flex flex-wrap justify-center gap-1" id="usecase-tablist">
+    {useCases.map((useCase, index) => (
+      <button
+        role="tab"
+        aria-selected={index === 0 ? "true" : "false"}
+        tabindex={index === 0 ? 0 : -1}
+        aria-controls={`usecase-panel-${index}`}
+        class="usecase-tab"
+        data-usecase-tab={index}
+      >
+        {useCase.title}
+      </button>
+    ))}
+  </div>
+
+  <!-- Use case panels -->
+  <div class="usecase-carousel reveal" id="usecase-carousel">
+    {useCases.map((useCase, index) => (
+      <div
+        role="tabpanel"
+        id={`usecase-panel-${index}`}
+        class:list={["usecase-panel", { "usecase-panel--active": index === 0 }]}
+        data-usecase-panel={index}
+        aria-hidden={index !== 0 ? "true" : "false"}
+      >
+        <article>
+          <div class="usecase-header mb-6 text-center">
+            <span class="font-[--font-code] text-sm font-semibold text-amber-500">{String(index + 1).padStart(2, "0")}</span>
+            <h3 class="text-xl font-bold text-text-primary mt-2">{useCase.title}</h3>
+            <p class="mx-auto mt-2 max-w-[600px] text-base leading-relaxed text-text-secondary">{useCase.description}</p>
+          </div>
+          <figure role="region" aria-label={`Code example: ${useCase.filename}`}>
+            <div class="code-block">
+              <div class="code-topbar">
+                <span class="code-dot bg-[#EF4444]" aria-hidden="true"></span>
+                <span class="code-dot bg-[#FBBF24]" aria-hidden="true"></span>
+                <span class="code-dot bg-[#10B981]" aria-hidden="true"></span>
+                <span class="mx-auto font-[--font-code] text-[0.8125rem] text-text-muted">{useCase.filename}</span>
+              </div>
+              <pre class="m-0 overflow-x-auto px-6 py-5"><code class="font-[--font-code] text-[0.9375rem] leading-[1.7]" set:html={codeHtmlMap[index]} /></pre>
+            </div>
+            <figcaption class="sr-only">{useCase.description}</figcaption>
+          </figure>
+        </article>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const tablist = document.getElementById('usecase-tablist')!;
+  const tabs = tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  const panels = document.querySelectorAll<HTMLDivElement>('[data-usecase-panel]');
+  const tabCount = tabs.length;
+
+  function switchUseCase(index: number) {
+    tabs.forEach((tab, i) => {
+      const isActive = i === index;
+      tab.setAttribute('aria-selected', String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+    });
+
+    panels.forEach((panel, i) => {
+      const isActive = i === index;
+      panel.setAttribute('aria-hidden', String(!isActive));
+
+      if (isActive) {
+        panel.classList.add('usecase-panel--active');
+      } else {
+        panel.classList.remove('usecase-panel--active');
+      }
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const index = Number(tab.dataset.usecaseTab);
+      switchUseCase(index);
+    });
+  });
+
+  // Arrow key navigation
+  tablist.addEventListener('keydown', (e) => {
+    const currentTab = document.activeElement as HTMLButtonElement;
+    const currentIndex = Number(currentTab?.dataset.usecaseTab);
+    if (isNaN(currentIndex)) return;
+
+    let newIndex = currentIndex;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      newIndex = (currentIndex + 1) % tabCount;
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      newIndex = (currentIndex - 1 + tabCount) % tabCount;
+    }
+
+    if (newIndex !== currentIndex) {
+      switchUseCase(newIndex);
+      tabs[newIndex]?.focus();
+    }
+  });
+</script>

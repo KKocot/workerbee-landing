@@ -37,8 +37,8 @@ const fillColor = hexToRgba(color, 0.08);
 const glowFilter = glow ? `drop-shadow(0 0 60px rgba(245,158,11,0.25))` : undefined;
 ---
 
-<span class:list={[className]} style={glowFilter ? `filter: ${glowFilter}; display: inline-flex;` : "display: inline-flex;"}>
-  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<span class:list={["inline-flex", className]} style={`max-width: ${size}px;${glowFilter ? ` filter: ${glowFilter};` : ""}`}>
+  <svg class="w-full h-auto" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <polygon points="16,1 29.86,8.5 29.86,23.5 16,31 2.14,23.5 2.14,8.5" stroke={color} stroke-width="2" fill="none"/>
     <polygon points="16,7 23.93,11.5 23.93,20.5 16,25 8.07,20.5 8.07,11.5" stroke={color} stroke-width="1.5" fill={fillColor}/>
     <circle cx="16" cy="13" r="2" fill={color}/>

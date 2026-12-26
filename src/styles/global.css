@@ -256,6 +256,7 @@ body {
 /* ===== FEATURES CAROUSEL ===== */
 .feature-carousel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .feature-slide {
   grid-area: 1 / 1;
@@ -270,7 +271,7 @@ body {
 }
 .feature-slide-inner {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: center;
 }
@@ -323,6 +324,7 @@ body {
 /* ===== USE CASES CAROUSEL ===== */
 .usecase-carousel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .usecase-panel {
   grid-area: 1 / 1;

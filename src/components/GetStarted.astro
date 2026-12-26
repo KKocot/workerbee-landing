@@ -6,7 +6,7 @@
   <!-- Subtle amber gradient -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse at 50% 100%, rgba(245,158,11,0.04) 0%, transparent 50%);"></div>
 
-  <div class="relative z-1 mx-auto max-w-[800px]">
+  <div class="relative z-1 mx-auto max-w-[min(800px,100%)]">
     <div class="reveal mb-12 text-center">
       <h2 id="getstarted-title" class="text-h1 mb-4 font-bold tracking-tight text-text-primary" style="letter-spacing: -0.02em;">Start Observing in Minutes</h2>
       <p class="mx-auto max-w-[600px] text-lg leading-relaxed text-text-secondary">Install WorkerBee and write your first observer in 5 lines of code.</p>
@@ -15,7 +15,7 @@
     <!-- Install command -->
     <div class="reveal mx-auto mb-8 max-w-[480px]">
       <div class="flex items-center justify-between rounded-xl border border-border-default bg-bg-code px-6 py-4">
-        <div class="font-[--font-code] text-lg">
+        <div class="font-code text-sm sm:text-lg">
           <span class="text-text-muted">$ </span>
           <span class="text-amber-500">pnpm add @hiveio/workerbee</span>
         </div>
@@ -38,9 +38,9 @@
           <span class="code-dot bg-[#EF4444]" aria-hidden="true"></span>
           <span class="code-dot bg-[#FBBF24]" aria-hidden="true"></span>
           <span class="code-dot bg-[#10B981]" aria-hidden="true"></span>
-          <span class="mx-auto font-[--font-code] text-[0.8125rem] text-text-muted">quickstart.ts</span>
+          <span class="mx-auto font-code text-[0.8125rem] text-text-muted">quickstart.ts</span>
         </div>
-        <pre class="m-0 overflow-x-auto px-6 py-5"><code class="font-[--font-code] text-[0.9375rem] leading-[1.7]"><span class="token-keyword">import</span> <span class="token-type">WorkerBee</span> <span class="token-keyword">from</span> <span class="token-string">"@hiveio/workerbee"</span><span class="token-punctuation">;</span>
+        <pre class="m-0 overflow-x-auto px-6 py-5"><code class="font-code text-[0.9375rem] leading-[1.7]"><span class="token-keyword">import</span> <span class="token-type">WorkerBee</span> <span class="token-keyword">from</span> <span class="token-string">"@hiveio/workerbee"</span><span class="token-punctuation">;</span>
 
 <span class="token-keyword">const</span> <span class="token-property">bot</span> <span class="token-punctuation">=</span> <span class="token-keyword">new</span> <span class="token-type">WorkerBee</span><span class="token-punctuation">();</span>
 <span class="token-keyword">await</span> <span class="token-property">bot</span><span class="token-punctuation">.</span><span class="token-function">start</span><span class="token-punctuation">();</span>
